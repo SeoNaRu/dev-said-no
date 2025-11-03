@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dotify</title>
+    <base href="/" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #0e0e0f;
+      }
+      #loading {
+        color: #bbb;
+        font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">Loading Dotify…</div>
+    <script src="flutter.js" defer></script>
+    <script>
+      window.addEventListener("load", function () {
+        _flutter.loader
+          .loadEntrypoint({})
+          .then(function (engineInitializer) {
+            return engineInitializer.initializeEngine();
+          })
+          .then(function (appRunner) {
+            document.getElementById("loading")?.remove();
+            return appRunner.runApp();
+          });
+      });
+    </script>
+  </body>
+</html>
